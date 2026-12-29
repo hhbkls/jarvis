@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>J.A.R.V.I.S.</title>
+  <meta name="description" content="JARVIS AI assistant powered by Grok, with personality modes, a live voice line and custom voices." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JARVIS" />
+  <meta name="theme-color" content="#03060c" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="icon" href="icon-512.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="dot"></span>
+      <b>J.A.R.V.I.S.</b>
+      <span class="status" id="status">ONLINE</span>
+    </div>
+    <div class="controls">
+      <label>Provider <select id="selProvider"></select></label>
+      <label class="model">Model
+        <span class="row">
+          <input id="inpModel" list="modelList" spellcheck="false" />
+          <datalist id="modelList"></datalist>
+          <button id="btnModels" class="icon" title="Load every model this provider offers">↻</button>
+        </span>
+      </label>
+      <button id="btnVoiceToggle" class="pill" title="JARVIS speaks out loud">🔊 Voice on</button>
+      <button id="btnSettings" class="pill">⚙ Settings</button>
+    </div>
+  </header>
+
+  <section class="stage">
+    <canvas id="wave"></canvas>
+    <div class="caption" id="caption">Just A Rather Very Intelligent System</div>
+  </section>
+
+  <nav class="modes" id="modes"></nav>
+
+  <main class="chat" id="chat"></main>
+
+  <form class="composer" id="composer">
+    <button type="button" id="btnMic" class="mic" title="Talk to JARVIS">🎙</button>
+    <textarea id="input" rows="1" placeholder="Talk to JARVIS… (Enter or Send)"></textarea>
+    <button type="submit" id="btnSend">Send</button>
+  </form>
+
+  <dialog id="settings">
+    <form method="dialog" class="settings">
+      <h2>Settings</h2>
+
+      <label>What should JARVIS call you?
+        <input id="setName" placeholder="sir" />
+      </label>
+
+      <h3>AI API keys</h3>
+      <p class="hint">Saved only on this iPad, in this browser. Each key is sent only to its own provider.</p>
+      <div id="keyRows"></div>
+      <label>Custom API address (optional)
+        <input id="setBaseUrl" placeholder="leave empty for the provider's default" />
+      </label>
+
+      <h3>Voice</h3>
+      <div class="seg">
+        <label><input type="radio" name="voiceEngine" value="browser" /> Built-in voices (free)</label>
+        <label><input type="radio" name="voiceEngine" value="eleven" /> Custom / uploaded voice (ElevenLabs)</label>
+      </div>
+
+      <div id="browserVoiceBox">
+        <label>Voice <select id="selBrowserVoice"></select></label>
+        <div class="two">
+          <label>Speed <input type="range" id="rate" min="0.6" max="1.6" step="0.05" /></label>
+          <label>Pitch <input type="range" id="pitch" min="0.5" max="1.5" step="0.05" /></label>
+        </div>
+      </div>
+
+      <div id="elevenBox">
+        <label>ElevenLabs API key
+          <span class="row"><input id="setElevenKey" type="password" autocomplete="off" placeholder="paste key" />
+          <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank">get key</a></span>
+        </label>
+        <label>Voice
+          <span class="row"><select id="selElevenVoice"><option value="">— load voices —</option></select>
+          <button type="button" id="btnLoadVoices" class="icon" title="Load your voices">↻</button></span>
+        </label>
+
+        <fieldset class="upload">
+          <legend>⬆ Upload a voice</legend>
+          <p class="hint">Upload 1–5 clear recordings (MP3/WAV/M4A, 30 s – 3 min total, one speaker, no music).
+            JARVIS will clone it and talk with that voice.</p>
+          <label>Voice name <input id="cloneName" placeholder="My JARVIS voice" /></label>
+          <input type="file" id="cloneFiles" accept="audio/*" multiple />
+          <label class="consent"><input type="checkbox" id="cloneConsent" />
+            This is my own voice, or I have permission from the person whose voice it is.</label>
+          <button type="button" id="btnClone">Clone voice</button>
+          <div class="hint" id="cloneStatus"></div>
+        </fieldset>
+      </div>
+
+      <button type="button" id="btnTestVoice" class="ghost">▶ Test voice</button>
+
+      <div class="actions">
+        <button value="cancel" class="ghost">Close</button>
+        <button value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="markdown.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
